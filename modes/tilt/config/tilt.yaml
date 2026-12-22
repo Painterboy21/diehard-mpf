@@ -62,8 +62,10 @@ sound_player:
       volume: 1.0
 
   diehard_tilt_warning_2:
-    Tilt Warning1:
-      action: play
+    dh_no_no:
+      action: replace
+      bus: voice
+      max_queue_time: 0
       volume: 1.0
 
   diehard_tilt:

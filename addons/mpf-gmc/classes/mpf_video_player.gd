@@ -61,7 +61,6 @@ func _ready() -> void:
 		MPF.media.sound.buses[self.ducking.target_bus].duck(self.ducking)
 
 func _play() -> void:
-
 	self.play()
 	if self.ducking:
 		self.ducking.calculate_release_time(Time.get_ticks_msec())
@@ -70,7 +69,6 @@ func _play() -> void:
 func _on_visibility() -> void:
 	var do_show: bool = self.is_visible_in_tree() and self.autoplay and not Engine.is_editor_hint()
 	self.log.debug("Visibility change, visible is now %s", do_show)
-
 	match self.hide_behavior:
 		HideBehavior.RESTART:
 			if do_show:
@@ -121,3 +119,4 @@ func _get_parent():
 	if not parent:
 		printerr("No parent slide or widget found?")
 		return
+

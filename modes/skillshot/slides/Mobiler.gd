@@ -19,6 +19,10 @@ var playerBallHoldDuration = 4.0
 var playerBallHolding = false
 
 var clearSkillshotHandler := Callable()
+var superSkillshotHandler := Callable()
+var resultActive := false
+var resultElapsed := 0.0
+const RESULT_DISPLAY_SECONDS := 2.0
 
 @onready var videoPlayer: VideoStreamPlayer = $"../VideoStreamPlayer"
 @onready var playerBallLabel: Label = $"../PlayerBallLabel"
@@ -41,6 +45,8 @@ func _ready():
 
 	clearSkillshotHandler = Callable(self, "_on_clear_skillshot_player_ball")
 	MPF.server.add_event_handler("clear_skillshot_player_ball", clearSkillshotHandler)
+	superSkillshotHandler = Callable(self, "_on_super_skillshot_award")
+	MPF.server.add_event_handler("super_skillshot_award", superSkillshotHandler)
 
 	update_player_ball_label()
 
@@ -56,6 +62,8 @@ func _ready():
 
 
 func _exit_tree():
+	if superSkillshotHandler.is_valid():
+		MPF.server.remove_event_handler("super_skillshot_award", superSkillshotHandler)
 	if clearSkillshotHandler.is_valid():
 		MPF.server.remove_event_handler("clear_skillshot_player_ball", clearSkillshotHandler)
 
@@ -139,6 +147,13 @@ func flash_player_ball_label(delta):
 
 func _process(delta):
 	flash_player_ball_label(delta)
+	if resultActive:
+		resultElapsed += delta
+		if resultElapsed >= RESULT_DISPLAY_SECONDS:
+			_finish_result()
+		return
+	if skillshotHitSent:
+		return
 
 	if playingIntro:
 		return
@@ -166,6 +181,8 @@ func _process(delta):
 
 
 func CheckHit(payload: Dictionary):
+	if resultActive or skillshotHitSent:
+		return
 	hide_player_ball_label()
 
 	if playingIntro:
@@ -191,6 +208,8 @@ func CheckHit(payload: Dictionary):
 		MPF.server.send_event("skillshot_miss")
 		videoPlayer.stream = load("res://modes/skillshot/slides/assets/SkillshotMissed.ogv")
 
+	resultActive = true
+	resultElapsed = 0.0
 	videoPlayer.visible = true
 	videoPlayer.play()
 
@@ -201,8 +220,27 @@ func _on_video_finished():
 		videoPlayer.visible = false
 		return
 
+	_finish_result()
+
+
+func _finish_result():
+	if not resultActive:
+		return
+	resultActive = false
+	videoPlayer.stop()
+	videoPlayer.visible = false
 	hide_player_ball_label()
+	get_parent().visible = false
 	MPF.server.send_event("skillshot_result_video_finished")
+
+
+func _on_super_skillshot_award(_payload: Dictionary):
+	# Keep the event listener alive until mode cleanup, but clear the display.
+	resultActive = false
+	videoPlayer.stop()
+	videoPlayer.visible = false
+	hide_player_ball_label()
+	get_parent().visible = false
 
 
 func _on_clear_skillshot_player_ball(payload: Dictionary):

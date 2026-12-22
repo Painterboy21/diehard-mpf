@@ -114,7 +114,6 @@ event_player:
     - karl_dieharder_message_start
     - nakatomi_entrance_lock_close
     - release_villain_select_vuk
-    - wire_ramp_exit_open
     - reset_bullet_total
     - reset_bullets
     - karl_dieharder_reset_mode

@@ -152,6 +152,8 @@ event_player:
   # It does NOT decide when the VUK ejects.
   # ----------------------------------------------------------
   multiball_lock_nakatomi_locked_ball:
+    # Close immediately; keep Sneak In and the original VUK completion timing.
+    - nakatomi_entrance_lock_close
     - nakatomi_sneak_in
 
   # Original known-working completion path.
@@ -191,6 +193,7 @@ multiball_locks:
       - enable_nakatomi_multiball_lock
 
     disable_events:
+      - multiball_lock_nakatomi_locked_ball
       - trigger_nakatomi_ball_locked
 
     reset_count_for_current_player_events:

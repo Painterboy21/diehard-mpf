@@ -82,6 +82,8 @@ ball_saves:
 # and resuming base music.
 # ------------------------------------------------------------
 event_player:
+  timer_use_magnets_john_complete{machine.dh_magnets_prompt_played==0}:
+    - dh_announce_magnets_once
   s_popbumper_left_active:
     - flash_bumper_left
     - flash_bumper_explosion
@@ -687,6 +689,91 @@ slide_player:
 # captive ball hit sound, drop target hit sounds, and stop base music event.
 # ------------------------------------------------------------
 sound_player:
+  mode_hans_diehard_started:
+    dh_detonators:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  mode_hans_dieharder_started:
+    dh_detonators:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  light_extra_ball_from_modes:
+    dh_two_bad_guys:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  counter_airplane_light_lock_hit{hits==3}:
+    dh_mayday:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  ball_save_one_enabled{current_player.dh_ready_callout_used==0}:
+    dh_trust_me:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  ball_save_two_enabled{current_player.dh_ready_callout_used==0}:
+    dh_trust_me:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  ball_save_three_enabled{current_player.dh_ready_callout_used==0}:
+    dh_trust_me:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  airplane_light_super_jackpot:
+    dh_come_on_baby:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  nakatomi_enable_super_jackpot:
+    dh_come_on_baby:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  ball_save_saving_ball{current_player.dh_save_callout_used==0}:
+    dh_are_you_alright:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  mystery_award_points:
+    dh_wrong_guess:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  show_shoot_again_slide:
+    dh_still_here:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  wizard_mode_show_won_slide:
+    dh_wizard_yippee:
+      action: replace
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+  airplane_super_jackpot_hit:
+    dh_landing_light:
+      action: play
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+
   gameplay_music_1:
     gameplay_music_beethoven:
       key: main_snd_music
@@ -741,7 +828,7 @@ sound_player:
     dh_captiveballhit1:
       action: play
       volume: 1.0
-  timer_use_magnets_john_complete:
+  dh_announce_magnets_once:
     use_the_magnets_john:
       action: play
       volume: 1.0
@@ -830,6 +917,26 @@ sound_player:
 # reset values when base starts.
 # ------------------------------------------------------------
 variable_player:
+  mode_base_started.100{current_player.number==1 and current_player.ball==1}:
+    dh_magnets_prompt_played:
+      action: set_machine
+      int: 0
+  dh_announce_magnets_once:
+    dh_magnets_prompt_played:
+      action: set_machine
+      int: 1
+  ball_save_one_enabled:
+    dh_ready_callout_used:
+      action: set
+      int: 1
+  ball_save_two_enabled:
+    dh_ready_callout_used:
+      action: set
+      int: 1
+  ball_save_three_enabled:
+    dh_ready_callout_used:
+      action: set
+      int: 1
   mode_base_started.100{current_player.number == 1 and current_player.ball == 1}:
     nakatomi_multiball_result:
       action: set_machine
@@ -873,6 +980,10 @@ variable_player:
       action: set_machine
       int: 1
   ball_save_saving_ball:
+    dh_save_callout_used:
+      action: set
+      int: 1
+
     saving_ball:
       action: set
       int: 1
@@ -881,6 +992,13 @@ variable_player:
       action: set
       int: 0
   mode_base_started:
+    dh_ready_callout_used:
+      action: set
+      int: 0
+    dh_save_callout_used:
+      action: set
+      int: 0
+
     eob_bonus_bullets:
       action: set
       int: 0

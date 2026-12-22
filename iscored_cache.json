@@ -1,74 +1,74 @@
 {
-  "updatedAt": 1791406053,
+  "updatedAt": 1797975879,
   "entries": [
     {
       "rank": "1",
+      "name": "JOHNMCCLANE4",
+      "score": 174986500,
+      "score_text": "174,986,500",
+      "pending": false
+    },
+    {
+      "rank": "2",
+      "name": "SMD4",
+      "score": 62658760,
+      "score_text": "62,658,760",
+      "pending": false
+    },
+    {
+      "rank": "3",
+      "name": "DAD",
+      "score": 49118970,
+      "score_text": "49,118,970",
+      "pending": false
+    },
+    {
+      "rank": "4",
+      "name": "SMD3",
+      "score": 40927760,
+      "score_text": "40,927,760",
+      "pending": false
+    },
+    {
+      "rank": "5",
       "name": "SMD1",
       "score": 40422340,
       "score_text": "40,422,340",
       "pending": false
     },
     {
-      "rank": "2",
+      "rank": "6",
       "name": "SMD",
       "score": 40276050,
       "score_text": "40,276,050",
       "pending": false
     },
     {
-      "rank": "3",
+      "rank": "7",
       "name": "SMD2",
       "score": 39976430,
       "score_text": "39,976,430",
       "pending": false
     },
     {
-      "rank": "4",
+      "rank": "8",
       "name": "AAA14",
       "score": 38377320,
       "score_text": "38,377,320",
       "pending": false
     },
     {
-      "rank": "5",
-      "name": "AAA2",
-      "score": 27945840,
-      "score_text": "27,945,840",
-      "pending": false
-    },
-    {
-      "rank": "6",
-      "name": "AAA6",
-      "score": 16448480,
-      "score_text": "16,448,480",
-      "pending": false
-    },
-    {
-      "rank": "7",
-      "name": "AAA13",
-      "score": 15516040,
-      "score_text": "15,516,040",
-      "pending": false
-    },
-    {
-      "rank": "8",
-      "name": "AAA10",
-      "score": 13735710,
-      "score_text": "13,735,710",
-      "pending": false
-    },
-    {
       "rank": "9",
-      "name": "JOHNMCCLANE1",
-      "score": 12753210,
-      "score_text": "12,753,210",
+      "name": "JOHNMCCLANE7",
+      "score": 29914150,
+      "score_text": "29,914,150",
       "pending": false
     },
     {
       "rank": "10",
-      "name": "AAA9",
-      "score": 10416160,
-      "score_text": "10,416,160",
+      "name": "JOHNMCCLANE6",
+      "score": 29561780,
+      "score_text": "29,561,780",
       "pending": false
     }
   ]

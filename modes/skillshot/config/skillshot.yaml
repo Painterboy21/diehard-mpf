@@ -17,6 +17,13 @@ sound_player:
       action: play
       volume: 1.0
 
+  super_skillshot_award:
+    super_skillshot_bonus_voice:
+      action: replace
+      bus: voice
+      max_queue_time: 0
+      volume: 1.0
+
 
 event_player:
   mode_skillshot_started:
@@ -59,7 +66,7 @@ event_player:
     - super_skillshot_full_bullets
     - end_skillshot|6s
 
-  skillshot_result_video_finished{current_player.super_skillshot_available==0}:
+  skillshot_result_video_finished{current_player.super_skillshot_available==0 and current_player.super_skillshot_awarded==0}:
     - end_skillshot
 
   timer_super_skillshot_timer_complete:
@@ -177,11 +184,13 @@ widget_player:
   super_skillshot_award:
     super_skill_shot:
       action: play
-      expire: 6s
+      slide: _overlay
+      expire: 2s
 
   mode_skillshot_stopping:
     super_skill_shot:
       action: remove
+      slide: _overlay
 
 
 variable_player:
