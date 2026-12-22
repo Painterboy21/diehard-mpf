@@ -17,3 +17,5 @@ videos/attractvideos/Instruction.ogv
 # Python cache files
 __pycache__/
 *.pyc
+.venv/
+.local-backups/
